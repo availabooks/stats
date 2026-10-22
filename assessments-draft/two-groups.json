@@ -1,0 +1,127 @@
+{
+  "title": "Comparing Two Groups",
+  "lesson": "two-groups",
+  "text": "These questions use the Ridgeline Coffee Co. data in the chapter's workbook. For the AI task, use R for Excel and any AI assistant, and paste the results where asked.",
+  "tasks": [
+    {
+      "type": "multiple-choice",
+      "text": "Ridgeline compares each store's average transactions on promo days with the same store's average on ordinary days. What kind of data is this?",
+      "choices": [
+        "Independent samples",
+        "Paired samples",
+        "A goodness-of-fit sample",
+        "A randomized experiment"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "In the coupon test, the Coupon group (n = 517) spent a mean of $25.75 (SD 15.35) and the Control group (n = 483) a mean of $21.94 (SD 13.62). Which Excel formula gives the standard error of the difference used by Welch's t-test?",
+      "choices": [
+        "=SQRT(15.35^2/517+13.62^2/483)",
+        "=(15.35+13.62)/SQRT(517+483)",
+        "=SQRT(15.35/517+13.62/483)",
+        "=STDEV.S(15.35,13.62)/SQRT(1000)"
+      ],
+      "answer": 0,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Which T.TEST call runs Welch's two-tailed test comparing coupon and control spending?",
+      "choices": [
+        "=T.TEST(coupon_range, control_range, 1, 1)",
+        "=T.TEST(coupon_range, control_range, 2, 1)",
+        "=T.TEST(coupon_range, control_range, 2, 2)",
+        "=T.TEST(coupon_range, control_range, 2, 3)"
+      ],
+      "answer": 3,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "The coupon raised average 30-day spend by $3.81, and Cohen's d is about 0.26. What does the effect size tell you?",
+      "choices": [
+        "The result is not statistically significant.",
+        "The effect is small: the two groups' spending overlaps heavily, even though the difference is real.",
+        "The coupon raised spending by 26%.",
+        "There is a 26% chance the difference is due to luck."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "44.9% of coupon customers and 35.6% of control customers made 4 or more visits (z = 2.98, p = 0.003), but 95.2% vs. 94.0% returned at least once (p = 0.414). What is the best business conclusion?",
+      "choices": [
+        "The coupon brought back customers who would otherwise have stopped visiting.",
+        "The coupon had no effect on visits.",
+        "The coupon made customers who were coming anyway visit more often, but didn't bring back lapsed customers.",
+        "The two results contradict each other, so the test is invalid."
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Why is the paired t-test on 12 store averages a better way to test promo days than a two-sample t-test on all 4,380 store-days?",
+      "choices": [
+        "Store-days from the same store aren't independent, and store size differences add noise and mix into the comparison; pairing compares each store with itself.",
+        "The paired test always gives a smaller p-value.",
+        "The two-sample t-test can't handle more than 1,000 rows.",
+        "Promo days were randomly assigned, which requires a paired test."
+      ],
+      "answer": 0,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Trained staff have customer ratings 0.37 points higher than untrained staff, but trained staff average 26.5 months of tenure versus 14.1 for untrained staff. In this comparison, tenure is…",
+      "choices": [
+        "The treatment",
+        "A confounding variable",
+        "The effect size",
+        "The pooled standard deviation"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "R for Excel returns a block headed 'Welch Two Sample t-test' with 'mean in group Control 21.94', 'mean in group Coupon 25.75', t = -4.16 and a 95% interval from -5.61 to -2.01. What does the negative sign mean?",
+      "choices": [
+        "The coupon lowered spending.",
+        "The test failed and should be rerun.",
+        "R subtracted Coupon from Control because Control comes first alphabetically; the coupon group spent more.",
+        "The p-value is negative, so the result isn't significant."
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "short-answer",
+      "text": "The coupon test is a randomized experiment, and the training comparison is an observational study. Explain why Ridgeline can say the coupon caused extra spending but can't yet say training caused higher ratings. Suggest how Ridgeline could get a firmer answer about training.",
+      "answer": "Random assignment made the coupon and control groups alike in every other way on average, so the coupon is the only systematic difference. Employees chose (or were chosen for) training, so trained staff differ in other ways: longer tenure, more senior roles, possibly more motivation, which may also raise ratings (confounding). Comparing baristas only (similar tenure) still showed a 0.36 gap, which supports training, but unmeasured differences remain. A firmer answer: randomly assign the next round of training to half of the untrained baristas and compare ratings later. Full credit: random assignment vs. self-selection, a named confounder, and a randomized rollout.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "Paired by store, promo days averaged 33.76 more transactions (t = 11.55, p < 0.001), the average ticket was about $0.28 lower, and revenue was about $138 higher per store per promo day. Write two or three sentences for Marcus that answer 'Do promo days just give away margin?' and say what data you'd still need.",
+      "answer": "Promo days bring in about 34 more transactions per store (about a 10% lift); the ticket is about $0.28 lower, but revenue still rises about $138 per store per promo day, so the extra customers more than offset the discount in revenue. Whether profit rises depends on the cost of the discounted drinks and extra staffing, which the sales data don't include. Full credit: correct direction and size of each number, revenue vs. profit distinction, and the missing cost data.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "Explain in your own words when Welch's t-test and the pooled (equal-variance) t-test can give noticeably different results, and why this book uses Welch's test by default. For the coupon data, Welch's t is 4.16 and the pooled t is 4.14. Why are they so close here?",
+      "answer": "They can differ when the group sizes are quite different and the standard deviations differ too; if the smaller group has the larger SD, the pooled test underestimates the noise and gives p-values that are too small. Welch's test doesn't assume equal SDs and loses almost nothing when they are equal, so it's the safer default. For the coupon data, the groups are large and similar in size (517 and 483) and the SDs are similar (15.35 and 13.62), so the two tests nearly agree.",
+      "points": 4
+    },
+    {
+      "type": "ai-exchange",
+      "text": "Ridgeline wants to know whether loyalty members visit more often than non-members. In R for Excel, add the Survey Table, and in 2. Ask your AI write a data description (what a row is, what visits_per_week and loyalty_member mean, the question, what you've learned, and what you want back, including which test). Copy the prompt to your AI, run the returned script, and send the result to a new sheet. Paste (1) your data description, (2) the R script, and (3) the result block. Then verify the p-value with a T.TEST formula (give the exact formula you used), and write a two-sentence conclusion for the owners that includes the size of the difference and whether it shows that the loyalty program causes more visits.",
+      "answer": "Description should state one row per survey response, visits_per_week as typical visits per week, loyalty_member Yes/No, and ask for Welch's two-sample t-test. Script should run t.test(visits_per_week ~ loyalty_member, data = Survey) or equivalent and use excel_out(). Result: members mean about 4.40 vs. non-members 1.73, difference about 2.67 visits per week, Welch t about 18.1, p < 0.001, 95% CI about 2.38 to 2.96 (sign may be negative if R subtracts Yes from No). Verification: =T.TEST(FILTER(Survey[visits_per_week],Survey[loyalty_member]=\"Yes\"),FILTER(Survey[visits_per_week],Survey[loyalty_member]=\"No\"),2,3). Conclusion should note this is observational: frequent visitors are more likely to join, so it doesn't show the program causes more visits. Description 3 pts, script and result 3 pts, verification 2 pts, conclusion 2 pts.",
+      "points": 10
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "title": "Probability and Distributions",
+  "lesson": "probability",
+  "text": "These questions use the Ridgeline Coffee Co. workbook (Tables DailySales and Survey). Use Excel functions where asked. For the AI task, use R for Excel and any AI assistant.",
+  "tasks": [
+    {
+      "type": "multiple-choice",
+      "text": "In the survey, 407 of 600 customers would recommend Ridgeline. What is the probability that a randomly chosen respondent would NOT recommend it?",
+      "choices": [
+        "0.193",
+        "0.322",
+        "0.407",
+        "0.678"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Of 247 loyalty members, 169 would recommend Ridgeline. Of 353 non-members, 238 would. Which statement is best supported?",
+      "choices": [
+        "Loyalty members are much more likely to recommend Ridgeline.",
+        "Loyalty membership and recommending are nearly independent: 0.684 vs. 0.674.",
+        "P(recommend | loyal) is 169/407 = 0.415.",
+        "Loyalty members and recommenders are mutually exclusive groups."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "There are 247 loyalty members, 407 recommenders and 169 customers who are both, out of 600. What is P(loyal or recommend)?",
+      "choices": [
+        "0.282",
+        "0.678",
+        "0.808",
+        "1.090"
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "With p = 0.6783 of customers recommending, which Excel formula gives the probability that 8 or more of 10 random customers recommend Ridgeline?",
+      "choices": [
+        "=BINOM.DIST(8,10,0.6783,FALSE)",
+        "=1-BINOM.DIST(8,10,0.6783,TRUE)",
+        "=1-BINOM.DIST(7,10,0.6783,TRUE)",
+        "=BINOM.DIST(7,10,0.6783,TRUE)"
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "A manager sends a coupon to 20 loyalty customers, each with a 0.34 chance of redeeming it. How many redemptions should the manager expect?",
+      "choices": [
+        "3.4",
+        "6.8",
+        "10",
+        "13.2"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Downtown's daily transactions have mean 427.54 and SD 63.16. Using a normal model, which formula gives the transaction count that 90% of days fall below?",
+      "choices": [
+        "=NORM.DIST(0.9,427.54,63.16,TRUE)",
+        "=NORM.INV(0.9,427.54,63.16)",
+        "=1-NORM.DIST(0.9,427.54,63.16,TRUE)",
+        "=NORM.S.DIST(0.9,TRUE)"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "For Downtown, the share of days within 1, 2 and 3 SDs of the mean was 0.685, 0.956 and 0.995. What does this suggest?",
+      "choices": [
+        "The data are strongly skewed.",
+        "A normal model fits Downtown's daily transactions well.",
+        "Most days are outliers.",
+        "The standard deviation was computed with STDEV.P by mistake."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "short-answer",
+      "text": "Using a normal model with mean 427.54 and SD 63.16, compute the probability that Downtown has more than 500 transactions on a day. Show your Excel formula. Then compare it with the actual share of 2025 days over 500 (45 of 365) and say whether the model fits.",
+      "answer": "=1-NORM.DIST(500,427.54,63.16,TRUE) = 0.126 (or =1-NORM.S.DIST((500-427.54)/63.16,TRUE)). Actual 45/365 = 0.123. The two are very close, so the normal model fits well for this question; expect roughly one day in eight (about 45 days a year) over 500.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "List the four conditions for a binomial distribution, and explain whether 'the number of 20 coupon recipients who redeem the coupon' meets each one.",
+      "answer": "Fixed number of trials (20 recipients); two outcomes per trial (redeem or not); same probability of success each trial (about 0.34 for every recipient); independent trials (one customer's decision doesn't affect another's). It meets all four if recipients are chosen at random and don't influence each other; if they were friends sharing deals, independence would fail. One point per condition plus the application.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "Survey visits_per_week has mean 2.83, SD 2.10, median 2 and skewness 1.12. A colleague uses =NORM.DIST(0,2.83,2.103,TRUE) and reports that 8.9% of customers visit fewer than 0 times a week. Explain what went wrong.",
+      "answer": "Visits can't be negative, so a probability of 0.089 below zero shows the normal model doesn't fit. The variable is strongly right-skewed (skewness 1.12, mean above median), has a hard boundary at 0 within about 1.3 SDs of the mean, and takes only whole-number values. Use the data's own distribution instead of a normal model. Look for the skew/boundary reasoning.",
+      "points": 4
+    },
+    {
+      "type": "ai-exchange",
+      "text": "In R for Excel, add the DailySales table. Write a data description in the 2. Ask your AI box asking whether a normal distribution is a good model for daily transactions at Aspen Falls (store_id S11), with a histogram with the normal curve on top and a table comparing the normal model with the actual data for P(more than 320 transactions) and the 90th percentile, sent to Excel with excel_out(). Run the AI's script and send the table to a New sheet. Paste your description, the script and the output. Then (a) check the model's P(more than 320) with NORM.DIST in Excel, using the mean and SD of the S11 rows, and (b) write two sentences on whether the normal model is good enough for staffing Aspen Falls.",
+      "answer": "Description should state that a row is one store-day, define transactions, name S11 as Aspen Falls, and ask for only the S11 rows. Aspen Falls has mean 253.5 and SD 32.7 (median 251, max 346). Model P(X > 320) = 1-NORM.DIST(320,253.46,32.68,TRUE) = 0.021 vs. actual 9 of 365 = 0.025; model 90th percentile 295.3 vs. actual PERCENTILE.INC 298.8. The script should filter to S11 and use pnorm/qnorm and the data's own share and quantile. A good answer notes the model and actual values are close, so the normal model is good enough for routine staffing, while the model slightly understates the busiest days. Description 3 pts, script and output 3 pts, Excel check 2 pts, interpretation 2 pts.",
+      "points": 10
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+store_id,store_name,region,opened_year,seats,drive_thru
+S01,Downtown,Metro,2014,48,No
+S02,University,Metro,2016,60,No
+S03,Riverside,Metro,2018,40,Yes
+S04,Old Town,Metro,2021,32,No
+S05,Maple Grove,Suburban,2015,36,Yes
+S06,Lakeside,Suburban,2017,44,Yes
+S07,Westfield,Suburban,2019,30,Yes
+S08,Cedar Park,Suburban,2022,28,No
+S09,Pine Ridge,Mountain,2013,34,No
+S10,Summit,Mountain,2016,26,Yes
+S11,Aspen Falls,Mountain,2020,30,No
+S12,Timberline,Mountain,2023,24,Yes

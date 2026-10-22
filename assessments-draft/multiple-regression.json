@@ -1,0 +1,127 @@
+{
+  "title": "Multiple Regression",
+  "lesson": "multiple-regression",
+  "text": "These questions use the Ridgeline Coffee Co. data and the models described in the chapter (Model A, Model B, Models C, D and E). For the AI task, use any AI assistant and R for Excel, and paste what you're asked to paste.",
+  "tasks": [
+    {
+      "type": "multiple-choice",
+      "text": "In Model B for daily transactions, the promo day coefficient is 32.8. What does it mean?",
+      "choices": [
+        "Promo days have 32.8% more transactions than other days.",
+        "A promo day has about 33 more transactions than a non-promo day with the same weekend status, store features, region and temperature.",
+        "Every promo day had exactly 32.8 more transactions.",
+        "Promo days account for 32.8% of the variation in transactions."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Region has three categories (Metro, Suburban, Mountain). With Suburban as the baseline, how many region dummy variables go into the regression?",
+      "choices": [
+        "One",
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "When region was added to the transactions model, the seats coefficient fell from 6.2 to 2.0 per seat. What is the best explanation?",
+      "choices": [
+        "Multicollinearity made the seats coefficient meaningless.",
+        "Seats had been standing in for region (Metro stores are larger and busier for other reasons), an example of omitted variable bias.",
+        "Adding variables always makes coefficients smaller.",
+        "The second model has fewer observations."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "You run Model B in R without relevel(), so Metro is the baseline. The output shows regionMountain = -164.6 and regionSuburban = -81.2. Compared with the book's Model B (Suburban baseline), what is true?",
+      "choices": [
+        "The models disagree, so one of them is wrong.",
+        "The predictions, R squared and the other coefficients are the same; only the region comparisons and the intercept are expressed relative to Metro instead of Suburban.",
+        "R squared will be lower in the Metro-baseline model.",
+        "Mountain stores are 164.6 transactions below Suburban stores."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Which tells you the most about whether a model with many predictors fits better than a model with fewer predictors?",
+      "choices": [
+        "R squared",
+        "Adjusted R squared",
+        "The intercept",
+        "The largest t statistic"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "In Model C for satisfaction, once wait_minutes is included, the Metro coefficient is -0.30 (p = 0.008) and the Mountain coefficient is +0.14 (p = 0.206), compared with -0.83 and +0.52 for region alone. What is the best business conclusion?",
+      "choices": [
+        "Region has nothing to do with satisfaction.",
+        "Most of the regional difference in satisfaction runs through wait times, so reducing Metro waits is the main lever; a smaller Metro gap remains.",
+        "Mountain stores are significantly better than Suburban stores, holding wait constant.",
+        "Wait time doesn't matter once region is included."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "You use =LINEST(DailySales[transactions],DailySales[[promo01]:[mountain01]],TRUE,TRUE), where the X columns are promo01, weekend01, drive01, store_seats, temp, metro01, mountain01. What is in the first cell of the result?",
+      "choices": [
+        "The intercept",
+        "The promo01 coefficient",
+        "The mountain01 coefficient",
+        "R squared"
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Model E regresses spend_next_30 on group (Control or Coupon) in the coupon test. The groupCoupon coefficient is 3.81 with t = 4.14. What does this reproduce?",
+      "choices": [
+        "A chi-square test of independence",
+        "A two-sample t-test (equal variances) comparing mean spend in the two groups",
+        "A paired t-test",
+        "A correlation between spend and visits"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "short-answer",
+      "text": "Use Model B (intercept 327.96; promo 32.82; weekend 60.85; drive-thru 48.82; seats 1.9775 per seat; high temperature -1.5838 per degree F; Metro 81.17 and Mountain -83.46 vs. Suburban) to predict transactions at Downtown (Metro, no drive-thru, 48 seats) on a weekday with no promo and a high of 50 degrees F. Show the arithmetic.",
+      "answer": "327.96 + 0 (promo) + 0 (weekend) + 0 (drive-thru) + 1.9775 x 48 (= 94.92) - 1.5838 x 50 (= -79.19) + 81.17 (Metro) + 0 = about 424.9, or about 425 transactions. Full credit for correct terms (Metro dummy = 1, drive-thru = 0) and a result within about 1 of 424.9; 2 points if one term is wrong.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "In Model D, trained staff are rated 0.34 points higher holding tenure and role constant (95% CI 0.23 to 0.45), compared with 0.37 points without those controls. Explain what this shows about the confounding concern from Comparing Two Groups, and what it still can't show.",
+      "answer": "Tenure and role were possible confounders (trained staff have more tenure and are more often leads/managers). Holding them constant barely changes the training gap, so they don't explain it away. It still can't prove training causes higher ratings: unmeasured differences (e.g., motivation, who chooses to train) could remain because the data are observational; a randomized rollout would be needed. 2 points for each part.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "A residual plot of Model B against high temperature shows residuals above zero for days in the 50s and 60s and below zero for days in the 80s. What assumption does this question, what does it suggest about how temperature affects transactions, and what is one way to improve the model?",
+      "answer": "It questions linearity (the straight-line temperature effect). Transactions hold up in mild weather and fall faster when it's hot, so the relationship is curved. One fix: add a helper column such as degrees above 65 F, =MAX(0,[@high_temp_f]-65), so the model can have a steeper slope in the heat. 1 point assumption, 2 points interpretation, 1 point fix.",
+      "points": 4
+    },
+    {
+      "type": "ai-exchange",
+      "text": "In R for Excel, add the Staff Table. Write a data description in 2. Ask your AI asking for a multiple regression of hourly_wage on tenure_months, role (with Barista as the baseline) and completed_training, using base R and excel_out(). Copy the prompt to your AI, read the script, run it, and send the model to a New sheet. Paste (a) your data description, (b) the script, and (c) the coefficients table. Then: (1) state which category is the baseline for role and for completed_training, and how you can tell from the output; (2) interpret the tenure coefficient holding role and training constant; (3) run Data > Data Analysis > Regression or LINEST on dummy columns you build in Excel and confirm that one coefficient matches.",
+      "answer": "Description: a row is an employee; hourly_wage in dollars per hour; tenure in months; role with three levels; training Yes/No; the question. Script: lm(hourly_wage ~ tenure_months + role + completed_training, data = Staff), with Barista as the alphabetical default (relevel optional) and excel_out(). Baselines: the category missing from the coefficient list (Barista for role, No for completed_training). Tenure interpretation: change in hourly wage per extra month of tenure for staff in the same role with the same training status. Verification: Excel dummy columns built with IF (two role dummies, one training dummy), adjacent X columns, a matching coefficient. Description 3, baseline identification 2, interpretation 2, verification 3.",
+      "points": 10
+    }
+  ]
+}

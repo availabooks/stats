@@ -1,0 +1,127 @@
+{
+  "title": "Correlation and Simple Regression",
+  "lesson": "correlation",
+  "text": "These questions use the Ridgeline Coffee Co. data described in the chapter. For the AI task, use any AI assistant and R for Excel, and paste what you're asked to paste.",
+  "tasks": [
+    {
+      "type": "multiple-choice",
+      "text": "In the Ridgeline survey, the correlation between wait_minutes and satisfaction is r = -0.626. Which statement is correct?",
+      "choices": [
+        "Customers who waited longer tended to give lower ratings, and the linear relationship is moderate to strong.",
+        "62.6% of customers were dissatisfied with their wait.",
+        "Each extra minute of waiting lowers satisfaction by 0.626 points.",
+        "The relationship is weak because r is negative."
+      ],
+      "answer": 0,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "The regression line is predicted satisfaction = 9.33 - 0.365 x wait_minutes. What does -0.365 mean?",
+      "choices": [
+        "Wait time explains 36.5% of the variation in satisfaction.",
+        "Each additional minute of waiting is associated with a rating about 0.37 points lower, on average.",
+        "Customers who wait zero minutes give a rating of -0.365.",
+        "36.5% of customers waited longer than average."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "R squared for the wait-satisfaction regression is 0.39. What does that mean?",
+      "choices": [
+        "The model's predictions are correct 39% of the time.",
+        "The slope is 0.39.",
+        "Differences in wait time account for about 39% of the variation in satisfaction ratings.",
+        "There is a 39% chance the relationship is due to chance."
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Which Excel formula gives the slope of the regression of satisfaction on wait time?",
+      "choices": [
+        "=SLOPE(Survey[wait_minutes],Survey[satisfaction])",
+        "=SLOPE(Survey[satisfaction],Survey[wait_minutes])",
+        "=CORREL(Survey[satisfaction],Survey[wait_minutes])",
+        "=STEYX(Survey[wait_minutes],Survey[satisfaction])"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "At a 4-minute wait, the model predicts 7.87. The 95% confidence interval for the mean is [7.78, 7.95] and the 95% prediction interval is [5.76, 9.97]. Which interval should you use to describe what the next single customer who waits 4 minutes will probably rate the visit?",
+      "choices": [
+        "The confidence interval, because it's narrower and more precise.",
+        "The prediction interval, because one customer varies around the line as well as the line being uncertain.",
+        "Either one; they answer the same question.",
+        "Neither; predictions require multiple regression."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Survey waits range from 0.5 to 12 minutes. Why shouldn't Ridgeline trust the model's prediction of 3.85 for a 15-minute wait?",
+      "choices": [
+        "Because 15 is an outlier in the data.",
+        "Because R squared is below 0.5.",
+        "Because predicting outside the range of the data is extrapolation, and the line may not hold there.",
+        "Because the slope's p-value is too small."
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Across 4,380 store-days, the correlation between high temperature and transactions is r = -0.06 with p < 0.001 and R squared = 0.0036. What is the best conclusion?",
+      "choices": [
+        "Temperature is a strong driver of transactions.",
+        "The relationship is statistically significant but too weak to be useful for prediction, and it may be confounded with season and store.",
+        "Because p < 0.001, hot weather causes fewer transactions.",
+        "The result must be an error, because a small r can't be significant."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "In the LINEST(...,TRUE,TRUE) output grid for a simple regression, what is in row 2, column 1?",
+      "choices": [
+        "The intercept",
+        "R squared",
+        "The standard error of the slope",
+        "The F statistic"
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "short-answer",
+      "text": "The slope of satisfaction on wait time has standard error 0.0186 and t = -19.6, with a 95% confidence interval of [-0.40, -0.33]. Explain in two or three sentences, for Rosa the Metro manager, what the interval tells her and whether the relationship could be a sampling accident.",
+      "answer": "Each extra minute of waiting goes with a rating somewhere between about 0.33 and 0.40 points lower, with 95% confidence. The slope is almost 20 standard errors from zero (p < 0.001), so it is very unlikely to be a sampling accident. Full credit needs the range in rating points per minute and a plain statement that the relationship is real (not chance); a strong answer notes it is association from survey data.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "Metro stores have both the longest waits (5.8 minutes on average) and the lowest satisfaction (7.0). Explain why the simple regression slope of -0.365 might not be the effect that cutting Metro waits would actually have, and name a method that could address this.",
+      "answer": "The survey is observational. Region (or something about Metro stores) may affect both wait and satisfaction, so it is a possible confounding variable; part of the slope could be a Metro effect rather than a wait effect. Multiple regression that holds region constant (or comparing within region) addresses this. Award 2 points for confounding/region explanation, 1 for observational vs. causal, 1 for naming multiple regression.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "In the Staff Table, rating = 4.18 + 0.0053 x tenure_months, with r = 0.33. Interpret the slope per year of tenure, and explain why this alone doesn't show that experience makes staff better.",
+      "answer": "Each extra year (12 months) of tenure goes with a rating about 0.06 points higher on the 1-5 scale. Trained staff also have more tenure (26.5 vs. 14.1 months), so tenure and training are tangled; the slope may partly reflect training (or other differences), and observational data can't show cause. 2 points for the per-year interpretation (12 x 0.0053), 2 for the confounding explanation.",
+      "points": 4
+    },
+    {
+      "type": "ai-exchange",
+      "text": "In R for Excel, add the Survey Table and write a data description in 2. Ask your AI asking for a simple regression of spend on age (both from the survey: spend in dollars per visit, age in years), a correlation test, and a residual plot, with results sent to Excel by excel_out(). Copy the prompt to your AI, run the script it returns, and send the regression card to a New sheet. Paste (a) your data description, (b) the script, and (c) the slope, R Square and slope p-value from the output sheet. Then verify the slope with =SLOPE(Survey[spend],Survey[age]) and the correlation with =CORREL(Survey[age],Survey[spend]), and write 3-4 sentences for Dana: is the relationship real, is it large enough to matter for marketing, and what one caution applies?",
+      "answer": "Description should say what a row is, what spend and age mean (units), the question, and what the student knows. Script should use lm(spend ~ age, data = Survey) (y on the left), cor.test, and excel_out. Output: r about 0.155 (p < 0.001), so R squared about 0.024 (about 2% of variation); slope positive and small. Excel SLOPE and CORREL should match the R output. Interpretation: statistically significant but weak, older customers spend slightly more, not useful for targeting on its own; caution: association not cause, or practical vs. statistical significance. Description 3 pts, script reading/correct roles 2 pts, verification 2 pts, interpretation 3 pts.",
+      "points": 10
+    }
+  ]
+}

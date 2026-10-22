@@ -1,0 +1,103 @@
+{
+  "title": "Statistics, Data, and AI in Business",
+  "lesson": "intro",
+  "text": "These questions use the Ridgeline Coffee Co. data described in the chapter. For the AI task, use any AI assistant and paste its reply where asked.",
+  "tasks": [
+    {
+      "type": "multiple-choice",
+      "text": "In Ridgeline's daily sales data, what does one row represent?",
+      "choices": [
+        "One transaction",
+        "One store",
+        "One store on one day",
+        "One day across all stores"
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "The survey's order_type column (Counter, Mobile, Drive-thru) is which type of variable?",
+      "choices": [
+        "Nominal",
+        "Ordinal",
+        "Discrete",
+        "Continuous"
+      ],
+      "answer": 0,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "The survey's satisfaction column, a rating from 1 to 10, is strictly which type of variable?",
+      "choices": [
+        "Nominal",
+        "Ordinal",
+        "Discrete",
+        "Continuous"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Which of these is a continuous numeric variable?",
+      "choices": [
+        "visits_per_week",
+        "store_id",
+        "wait_minutes",
+        "loyalty_member"
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "In the survey, 407 of 600 customers (67.8%) said they would recommend Ridgeline. The 67.8% is a…",
+      "choices": [
+        "Parameter",
+        "Statistic",
+        "Population",
+        "Variable"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Which statement is an example of inferential statistics?",
+      "choices": [
+        "Metro customers in the survey gave an average satisfaction rating of 7.0.",
+        "The Downtown store had 465 transactions on January 1, 2025.",
+        "Between about 64% and 72% of all Ridgeline customers would recommend it.",
+        "Ridgeline has 12 stores in three regions."
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "short-answer",
+      "text": "Suppose stores were numbered 1 through 12 instead of S01 through S12. Explain why =AVERAGE() of that column would be meaningless, and what type of variable the column really is.",
+      "answer": "The store number is a label (nominal categorical); the numbers have no amounts behind them, so their average describes no real store. Full credit requires naming it as nominal/categorical and explaining that arithmetic on labels has no meaning.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "Ridgeline considered surveying only customers who order through the mobile app, because it's cheaper. Explain why results from that survey might not describe all Ridgeline customers.",
+      "answer": "Mobile-app customers are not a random sample of all customers: they may differ in age, visit frequency, wait time and satisfaction (mobile orders wait less). Conclusions would describe app users, not the whole population. Look for the idea that the sample must represent the population.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "Name the four tools in this book's workflow and, in one sentence each, say what the tool does and what your job is at that step.",
+      "answer": "Excel: prepare/explore data, then read and verify results. AI assistant: you describe the data and question; it suggests methods and writes the R script. R: performs the analysis; you read the script to see what it does. JOLT: runs the R script on the workbook's data and writes results to a sheet. Award 1 point per tool with a correct role.",
+      "points": 4
+    },
+    {
+      "type": "ai-exchange",
+      "text": "Write a data description for Ridgeline's staff data (columns: employee_id, name, store_id, role [Manager, Shift Lead, Barista], tenure_months, completed_training [Yes/No], hours_per_week, hourly_wage, customer_rating [average rating from 1 to 5]; 104 rows, one per employee). Paste it into your AI assistant with this question: \"Ridgeline wants to know whether barista training improves customer ratings. What kinds of analysis could answer this? Don't write code yet.\" Paste your data description and the AI's reply, then write 2–3 sentences: which suggestion makes the most sense to you and why, and one thing in the reply you'd want to check or that you think is wrong.",
+      "answer": "Grade the data description for: what a row is, row count, every column with a type and values/units, and the business question. The reflection should name a sensible method (comparing average ratings for trained vs. untrained staff, a two-sample t-test, possibly controlling for role or tenure) and show some critical reading (e.g., trained staff may differ in tenure or role, so the comparison may not show cause). Description 4 pts, reply pasted 2 pts, reflection 4 pts.",
+      "points": 10
+    }
+  ]
+}

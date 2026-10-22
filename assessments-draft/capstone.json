@@ -1,0 +1,109 @@
+{
+  "title": "Communicating Results: Capstone",
+  "lesson": "capstone",
+  "text": "These questions use the Ridgeline Coffee Co. data and results from the whole book. The final task is the capstone project; its rubric is in the answer field and in the chapter.",
+  "tasks": [
+    {
+      "type": "multiple-choice",
+      "text": "Ridgeline wants to know whether the share of customers who would recommend it differs between loyalty members and non-members. Which method fits?",
+      "choices": [
+        "Welch two-sample t-test",
+        "Chi-square test of independence (or a two-proportion z-test)",
+        "One-way ANOVA",
+        "Simple regression"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Ridgeline wants to compare average daily revenue on promo days with non-promo days at the same 12 stores, using each store's two averages. Which method fits?",
+      "choices": [
+        "Paired t-test",
+        "Chi-square goodness-of-fit test",
+        "Correlation",
+        "One-sample t-test"
+      ],
+      "answer": 0,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Which finding in the example memo can honestly be described as caused by Ridgeline's action?",
+      "choices": [
+        "Promo days bring about $138 more revenue per store-day.",
+        "Barista training raises customer ratings by about 0.34 points.",
+        "The mobile coupon raised 30-day spending by about $3.81 per customer.",
+        "Shorter waits raise satisfaction by about 0.33 points per minute."
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Mean survey spend is $8.33 in Metro, $8.40 in Mountain and $8.72 in Suburban. A column chart with the vertical axis starting at $8.10 would most likely...",
+      "choices": [
+        "show the differences accurately",
+        "make Suburban customers look as if they spend far more than Metro customers",
+        "hide the difference between the regions",
+        "be required because the values are close together"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Which is the best plain-language version of 'coupon minus control spend: 3.81, 95% CI [2.01, 5.61]' for an owner?",
+      "choices": [
+        "The coupon is statistically significant at p < 0.001.",
+        "Coupon customers spent about $3.81 more over 30 days, very likely somewhere between $2 and $5.60 more.",
+        "The coupon raised spending by exactly $3.81.",
+        "There is a 95% chance the coupon worked."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "An analyst tests 20 different survey variables against satisfaction at the 0.05 level and reports the one that is significant. What is the main problem?",
+      "choices": [
+        "Extrapolation",
+        "Multiple testing: about one in 20 tests will look significant by chance even if nothing is going on",
+        "The sample is too large",
+        "Survey data can't be tested"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "short-answer",
+      "text": "A draft memo says: 'Barista training raises customer ratings by 0.34 points, so training will improve every store's ratings.' Rewrite the sentence so it matches the evidence (staff records, a regression holding tenure and role constant, 95% CI 0.23 to 0.45), and explain your changes in one sentence.",
+      "answer": "Example: 'Trained staff are rated about a third of a point higher (very likely between 0.23 and 0.45) than untrained staff with the same tenure and role.' Changes: replaced causal 'raises' with associational language because the data are observational, added the uncertainty range, removed the overgeneralization to every store. 2 points for non-causal wording with the range, 2 for the explanation.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "List the five parts of a findings memo in order, and explain in one or two sentences why the bottom line comes first.",
+      "answer": "Bottom line, evidence, uncertainty, recommendation, limitations. The bottom line comes first because busy decision makers often read only the top of a memo; they should get the answer and recommendation even if they stop there. 3 points for the parts in order, 1 for the reason.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "In an Excel report sheet, why should key results be linked with formulas such as ='Coupon test'!B17 rather than typed in? Describe one way to build a verification check on the sheet.",
+      "answer": "Linking keeps the report in sync if the analysis is rerun and avoids typos; every number is traceable to its source. Verification: put the R result and an Excel check (e.g., T.TEST or LINEST) side by side and a formula such as =IF(ABS(B5-C5)<0.001,\"Match\",\"CHECK\"), optionally with conditional formatting. 2 points each.",
+      "points": 4
+    },
+    {
+      "type": "ai-exchange",
+      "text": "Write your own draft memo (half a page) to Dana and Marcus about ONE of the four decisions in the chapter, using the numbers in the chapter. Paste it into your AI assistant with a prompt asking it to flag causal overclaims, missing uncertainty, unsupported recommendations and jargon, and telling it which findings came from a randomized experiment. Paste your draft, the AI's critique, and your revised memo. Then write 3-5 sentences on which suggestions you accepted, which you rejected, and why, and confirm you checked every number in the revision against the chapter.",
+      "answer": "Draft: bottom line first, correct numbers from the chapter. Prompt: asks for the four kinds of problems and states which finding is experimental (coupon) vs. observational. Revision: causal language only for the coupon, ranges in plain words, no p-values or jargon, limitations stated. Reflection shows judgment, e.g., rejecting an over-hedge of the coupon finding or a suggestion that introduced a number not in the analysis. Draft 3, prompt 2, revision 3, reflection 2.",
+      "points": 10
+    },
+    {
+      "type": "short-answer",
+      "text": "Capstone project. Choose a business question from the Ridgeline data (or approved data of your own) that needs at least one inferential method. Submit (1) a workbook with prepared Tables, a Notes sheet, the R for Excel output sheets, Excel verification and a report sheet with at least one honest chart showing uncertainty; (2) a one-page memo to the decision maker; and (3) an appendix with your data description, AI conversations and a 3-5 sentence note on the AI critique of your memo.",
+      "answer": "Rubric (100 points). Question and data (10): specific, decision-linked question; row, sample and variable types identified. Data preparation (15): tidy Tables, correct types, missing values and duplicates handled, correct helper formulas, steps documented. Method choice and understanding (15): method fits question and variable types; what it asks and assumes explained in plain words; alternatives considered. AI use and script reading (10): complete data description; script checked for data, variables, test and options; changes explained. Verification and assumptions (15): key numbers reproduced in Excel and matching; assumptions checked with a plot or summary. Interpretation and uncertainty (15): business units, confidence intervals in plain words, causal language matches design, practical significance discussed. Memo (10): bottom line first, evidence, recommendation, limitations, one page, no jargon, numbers traceable. Report sheet and chart (10): linked results, verification block, honest labeled chart with uncertainty (bars start at zero). Largest deductions: unsupported causal claims, numbers that don't match the analysis, a memo that doesn't answer the question.",
+      "points": 100
+    }
+  ]
+}

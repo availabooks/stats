@@ -1,0 +1,115 @@
+{
+  "title": "Sampling and the Central Limit Theorem",
+  "lesson": "sampling",
+  "text": "These questions use the Ridgeline Coffee Co. workbook (Table Survey). For simulation questions, your numbers will vary slightly from run to run. For the AI task, use R for Excel and any AI assistant.",
+  "tasks": [
+    {
+      "type": "multiple-choice",
+      "text": "The first 25 survey responses have a mean spend of $9.51, while all 600 have a mean of $8.48. What best explains the difference?",
+      "choices": [
+        "The first 25 rows must contain data-entry errors.",
+        "Sampling variability: different samples give different means.",
+        "The mean of 600 values is always smaller than the mean of 25 values.",
+        "The survey is biased toward high spenders."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Treating the 600 survey spends as a population, sigma = 2.582. What is the standard error of the mean for samples of 25 customers?",
+      "choices": [
+        "0.103",
+        "0.516",
+        "2.582",
+        "12.91"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "The standard error of mean spend is 0.516 for samples of 25. What is it for samples of 100?",
+      "choices": [
+        "0.129",
+        "0.258",
+        "0.516",
+        "1.032"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "What does the central limit theorem say about means of samples of 30 customers' visits_per_week, a strongly right-skewed variable?",
+      "choices": [
+        "Each customer's visits become normally distributed once 30 are sampled.",
+        "The sample means are approximately normal, centered on the population mean, with SD about sigma divided by the square root of 30.",
+        "The sample means are just as skewed as the individual values.",
+        "The sample means always equal the population mean exactly."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Which Excel formula draws a random sample of 25 survey spends, with replacement?",
+      "choices": [
+        "=TAKE(Survey[spend],25)",
+        "=INDEX(Survey[spend],RANDARRAY(25,1,1,ROWS(Survey[spend]),TRUE))",
+        "=RANDARRAY(25,1,1,600,TRUE)",
+        "=AVERAGE(Survey[spend])/SQRT(25)"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "With p = 0.678 of customers recommending Ridgeline, what is the standard error of the sample proportion for a survey of 200 customers?",
+      "choices": [
+        "0.019",
+        "0.033",
+        "0.066",
+        "0.322"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Why does an R simulation script start with set.seed(2025)?",
+      "choices": [
+        "It makes the sample means exactly equal the population mean.",
+        "It sets the sample size to 2025.",
+        "It makes the random draws repeatable, so the same script gives the same numbers each run.",
+        "It removes skewness from the data."
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "short-answer",
+      "text": "Dana asks whether surveying 2,400 customers instead of 600 would make the estimate of average spend four times as precise. Explain, using the standard error formula, what quadrupling the sample size actually does.",
+      "answer": "SE = sigma / sqrt(n). Quadrupling n multiplies sqrt(n) by 2, so the SE is halved, not quartered: about 0.105 at n = 600 to about 0.053 at n = 2,400. Four times the cost buys twice the precision. Full credit requires the square-root reasoning and the conclusion.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "Explain the difference between the standard deviation of survey spend (about 2.58) and the standard error of the mean spend for samples of 25 (about 0.52). What does each describe?",
+      "answer": "The SD describes how much individual customers' spends vary around the mean. The SE describes how much the mean of a sample of 25 customers varies from sample to sample; it's the SD of the sampling distribution, equal to sigma / sqrt(25). The SE is smaller because averaging cancels out much of the individual variation.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "Build the Excel simulation from the chapter for visits_per_week with n = 5 and then n = 30, using a Data Table of 1,000 samples. Report the SD and the SKEW of your 1,000 sample means for each n, and the theoretical SE for each. Explain what changed between n = 5 and n = 30 and why.",
+      "answer": "Simulated values will vary, but SDs should be near 0.94 (n = 5) and 0.38 (n = 30), matching theory sigma/sqrt(n) = 2.101/sqrt(5) = 0.940 and 2.101/sqrt(30) = 0.384. Skewness should drop from about 0.5 to about 0.2 (the population's is 1.12). Explanation: larger samples average more values, so highs and lows cancel; spread shrinks by sqrt(n) and the shape approaches normal (central limit theorem).",
+      "points": 4
+    },
+    {
+      "type": "ai-exchange",
+      "text": "In R for Excel, add the Survey table. Write a data description in the 2. Ask your AI box asking for a simulation of the sampling distribution of the proportion of customers who would recommend Ridgeline (would_recommend is Yes or No), treating the 600 responses as the population: 10,000 samples each of size 50 and 200, with set.seed, reporting for each size the mean and SD of the simulated proportions and the theoretical SE sqrt(p(1-p)/n), sent to Excel with excel_out(), plus histograms. Run the script and send the table to a New sheet. Paste your description, the script and the output. Then (a) check the theoretical SE for n = 50 with an Excel formula and (b) write two sentences for Dana about how many customers a recommend-rate survey needs.",
+      "answer": "Description should state that a row is one survey response, define would_recommend as Yes/No, explain that the 600 responses are treated as the population, and ask for a seed. The script should convert Yes to 1/0 (for example mean(sample(...) == \"Yes\")), use replicate() and sample(..., replace = TRUE), and compute sqrt(p*(1-p)/n). Expected: proportions centered near 0.678; SDs near 0.066 (n = 50) and 0.033 (n = 200). Excel check: =SQRT(0.678*(1-0.678)/50) = 0.066. Advice should note that 50 customers miss by about 6.6 points typically, 200 by about 3.3, and halving the error needs four times the sample. Description 3 pts, script and output 3 pts, Excel check 2 pts, interpretation 2 pts.",
+      "points": 10
+    }
+  ]
+}

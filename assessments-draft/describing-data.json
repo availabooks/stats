@@ -1,0 +1,115 @@
+{
+  "title": "Describing Data",
+  "lesson": "describing-data",
+  "text": "These questions use the Ridgeline Coffee Co. workbook (Tables DailySales and Survey). Compute answers in Excel where asked. For the AI task, use R for Excel and any AI assistant.",
+  "tasks": [
+    {
+      "type": "multiple-choice",
+      "text": "In the survey, visits_per_week has a mean of 2.83 and a median of 2. What does this tell you about its distribution?",
+      "choices": [
+        "It is skewed to the right: a few customers who visit very often pull the mean up.",
+        "It is skewed to the left: a few customers who rarely visit pull the mean up.",
+        "It is symmetric, because the mean and median are both small numbers.",
+        "The mean was computed incorrectly, because the mean should always equal the median."
+      ],
+      "answer": 0,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Which Excel formula gives the sample standard deviation of daily transactions across all stores?",
+      "choices": [
+        "=STDEV.P(DailySales[transactions])",
+        "=STDEV.S(DailySales[transactions])",
+        "=VAR.S(DailySales[transactions])",
+        "=AVERAGE(DailySales[transactions])-MEDIAN(DailySales[transactions])"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "For survey wait_minutes, Q1 = 2.8 and Q3 = 6.1. Using the 1.5 x IQR rule, what is the upper fence for outliers?",
+      "choices": [
+        "7.75 minutes",
+        "9.40 minutes",
+        "11.05 minutes",
+        "12.00 minutes"
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Downtown (S01) averages 427.5 transactions a day with a standard deviation of 63.2. Its busiest day of 2025 had 632 transactions. What is that day's z-score, approximately?",
+      "choices": [
+        "0.32",
+        "2.04",
+        "3.24",
+        "204.5"
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Which summary is the best measure of center for the survey's order_type column (Counter, Mobile, Drive-thru)?",
+      "choices": [
+        "The mean",
+        "The median",
+        "The mode",
+        "The standard deviation"
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "You build a PivotTable from DailySales with store_id in Rows and transactions in Values. By default it shows 'Sum of transactions'. What do you change to see each store's average day?",
+      "choices": [
+        "Move transactions to the Columns area",
+        "Open Value Field Settings for the transactions field and choose Average",
+        "Add day_of_week to the Filters area",
+        "Sort store_id from largest to smallest"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "SKEW(Survey[spend]) returns -0.03 and SKEW(Survey[visits_per_week]) returns 1.12. Which statement is correct?",
+      "choices": [
+        "Spend is strongly skewed left and visits are symmetric.",
+        "Spend is roughly symmetric and visits are clearly skewed to the right.",
+        "Both variables are roughly symmetric.",
+        "Visits per week has a long tail toward small values."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "short-answer",
+      "text": "The first five days of 2025 at Downtown had 465, 517, 412, 586 and 573 transactions (mean 510.6). Explain, step by step, how the standard deviation of these five values is computed, and give the result to one decimal place. Then explain why STDEV.P gives a smaller answer.",
+      "answer": "Subtract the mean from each value to get deviations (-45.6, 6.4, -98.6, 75.4, 62.4), square them, add the squares (21,421.2), divide by n - 1 = 4 to get the variance (5,355.3), and take the square root: SD = 73.2. STDEV.P divides by n = 5 instead of 4, giving 65.5; dividing by n - 1 corrects for measuring deviations from the sample mean, which makes a sample look slightly less spread out than its population. Full credit: correct steps, 73.2, and the n vs. n - 1 explanation.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "Marcus asks how often a typical surveyed customer visits each week. You could report the mean (2.83) or the median (2). Which would you report, and why? When would the mean be the better choice?",
+      "answer": "The median (2 visits a week), because visits_per_week is right-skewed (skewness 1.12) and a few very frequent visitors pull the mean up, so most customers visit less often than the mean suggests. The mean is better when the question is about totals (total visits = mean x number of customers), because the frequent visitors really do produce those visits. Look for skew/outliers pulling the mean and the totals use of the mean.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "Three surveyed customers waited longer than the 1.5 x IQR upper fence of 11.05 minutes (11.5, 12 and 12 minutes). Should you delete these rows before analyzing wait times? Explain.",
+      "answer": "No. The rule flags values to examine, not to delete. Waits of 11.5 to 12 minutes are believable at a busy store, so they are real customer experiences and should stay. Remove a value only with evidence it is an error (for example a wait recorded as 120 minutes); if in doubt, report results with and without it.",
+      "points": 4
+    },
+    {
+      "type": "ai-exchange",
+      "text": "In R for Excel, add the Survey table. In the 2. Ask your AI box, write a data description (what one row is, what wait_minutes and order_type mean, the question 'How do wait times differ by order type?', what you've learned so far, and what you want back: mean, median, SD, Q1, Q3, min and max of wait_minutes for each order type, with quartiles matching QUARTILE.INC, sent to Excel with excel_out()). Copy the prompt to your AI, run the script it returns, and send the output to a New sheet. Paste your data description, the AI's script and the output table. Then (a) verify the Counter mean with an Excel formula and show the formula, and (b) write two sentences for Rosa about what the table shows.",
+      "answer": "Description should state that a row is one survey response, define wait_minutes (minutes from joining the line to getting the order) and order_type (Counter, Mobile, Drive-thru), give the question, the course background and the requested output. The script should group wait_minutes by order_type and use quantile() type 7. Expected means: Counter 5.10, Drive-thru 4.26, Mobile 2.97 (SDs 2.33, 2.12, 1.83). Verification: =AVERAGEIFS(Survey[wait_minutes],Survey[order_type],\"Counter\") = 5.10. Business sentences should say mobile orders wait about 2 minutes less than counter orders on average, with drive-thru in between. Description 3 pts, script and output 3 pts, verification 2 pts, interpretation 2 pts.",
+      "points": 10
+    }
+  ]
+}

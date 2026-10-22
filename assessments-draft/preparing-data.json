@@ -1,0 +1,127 @@
+{
+  "title": "Preparing Data in Excel",
+  "lesson": "preparing-data",
+  "text": "These questions use the SurveyRaw sheet and the Survey Table in the Ridgeline Coffee Co. workbook (ridgeline-coffee.xlsx). For the AI task, use any AI assistant and paste its reply where asked.",
+  "tasks": [
+    {
+      "type": "multiple-choice",
+      "text": "A store manager's report has one row per store and one column for each month's transactions (Jan, Feb, Mar, ...). Which tidy-data principle does it break?",
+      "choices": [
+        "Each cell holds a single value.",
+        "Each variable is one column: month is a variable spread across several column headers.",
+        "Each category has one spelling.",
+        "There are no duplicate rows."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "On SurveyRaw, =COUNTIF(E2:E604,\"Yes\") returns 241, although only 232 cells read exactly 'Yes'. Why?",
+      "choices": [
+        "COUNTIF also counts blank cells.",
+        "COUNTIF ignores capital letters, so it also counts 'yes' and 'YES'.",
+        "COUNTIF counts the duplicate rows twice.",
+        "COUNTIF trims the spaces from ' Yes' and 'No '."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "What does =PROPER(\"drive-thru\") return in Excel, and why does it matter for this data?",
+      "choices": [
+        "Drive-thru; it's the correct fix.",
+        "DRIVE-THRU; R can't read capital letters.",
+        "Drive-Thru; R would treat it as a different category from 'Drive-thru'.",
+        "drive-thru; PROPER doesn't change hyphenated words."
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "After removing duplicates, SurveyClean has 21 blank ages. With the blanks left out, the average age is 36.91. If you typed 0 into the 21 blank cells, the average would…",
+      "choices": [
+        "stay at 36.91, because AVERAGE ignores zeros",
+        "drop to about 35.62, because 21 impossible ages of 0 are now included",
+        "rise, because there are more values",
+        "become an error"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Which formula turns a spend value like \"$6.31\" (stored as text) into the number 6.31, and leaves values that are already numbers unchanged?",
+      "choices": [
+        "=TRIM([@spend])",
+        "=VALUE(SUBSTITUTE([@spend],\"$\",\"\"))",
+        "=TEXT([@spend],\"0.00\")",
+        "=PROPER([@spend])"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "You run Data > Remove Duplicates on the copy of SurveyRaw with all 11 columns checked. How many rows remain?",
+      "choices": [
+        "597",
+        "600",
+        "603",
+        "606"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "In R, mean(SurveyClean$age) returns NA. What is the most likely reason and fix?",
+      "choices": [
+        "age is stored as text; retype the column.",
+        "Some ages are missing (NA); use mean(SurveyClean$age, na.rm = TRUE).",
+        "The Table is named incorrectly; rename it Survey.",
+        "R can't average whole numbers; convert age to decimals."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Which check proves that every loyalty_member value in SurveyClean is spelled exactly like the reference Survey Table, including capital letters?",
+      "choices": [
+        "=COUNTIFS(SurveyClean[loyalty_member],\"Yes\") equals 247",
+        "=UNIQUE(SurveyClean[loyalty_member]) shows two values",
+        "=SUMPRODUCT(--EXACT(SurveyClean[loyalty_member],Survey[loyalty_member])) equals 600",
+        "=COUNTA(SurveyClean[loyalty_member]) equals 600"
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "short-answer",
+      "text": "Two formulas can standardize loyalty_member: =IF(LEFT(UPPER(TRIM([@loyalty_member])),1)=\"Y\",\"Yes\",\"No\") and =XLOOKUP(TRIM([@loyalty_member]),{\"Yes\",\"Y\",\"No\",\"N\"},{\"Yes\",\"Yes\",\"No\",\"No\"},\"CHECK\"). Both give the right answer for SurveyRaw. Explain which is safer for next month's data and why.",
+      "answer": "XLOOKUP is safer: values it doesn't expect (a blank, a typo, 'Not sure') come back as CHECK, so you can find and resolve them. The IF version turns anything not starting with Y into 'No', silently hiding problems and possibly miscounting. Full credit names XLOOKUP and explains the flagging of unexpected values.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "R for Excel's column summary for SurveyRaw lists 7 values for loyalty_member, but the sheet actually contains 9 different spellings, and it shows spend as a number even though 38 cells contain text like \"$6.31\". Explain why, and why you should still clean these problems in Excel.",
+      "answer": "The app trims spaces from text before counting, so 'No ' and ' Yes' merge with 'No' and 'Yes', and it parses '$6.31' as the number 6.31. The summary therefore hides some problems. Excel formulas (COUNT, SUM, AVERAGE skip text), other tools and coworkers will see the raw values, so the data must be cleaned at the source. Full credit explains both app behaviors and the reason to clean in Excel.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "Dana asks how you know the cleaned survey is right. List four Excel checks you ran on SurveyClean and the result each should give.",
+      "answer": "Any four, with correct values: =ROWS(SurveyClean[response_id]) = 600; =COUNTIFS(SurveyClean[loyalty_member],\"Yes\") = 247; order types Counter 345, Mobile 136, Drive-thru 119; =COUNTIFS(SurveyClean[would_recommend],\"Yes\") = 407; =COUNT(SurveyClean[spend]) = 600; =AVERAGE(SurveyClean[spend]) = $8.48; EXACT match counts = 600; COUNTBLANK age 21 and wait_minutes 16; no response_id appears twice. 1 point each.",
+      "points": 4
+    },
+    {
+      "type": "ai-exchange",
+      "text": "On your copy of SurveyRaw, use =UNIQUE and =COUNTIF to list the spellings in order_type and how often each appears (remember that Excel ignores case, so also check with EXACT or by looking at the cells). Describe the problem to an AI assistant, giving the spellings and counts, the Table name SurveyClean, and that you use Microsoft 365 Excel. Ask for a formula for a helper column that turns every value into exactly Counter, Mobile or Drive-thru and flags anything unexpected. Paste your prompt and the AI's reply. Then apply the formula and write 2-3 sentences: whether it worked, the counts you got with =COUNTIFS for each order type, and whether the AI's formula avoided the PROPER problem.",
+      "answer": "After cleaning and removing duplicates: Counter 345, Mobile 136, Drive-thru 119 (raw spellings: Counter 334, Mobile 130, Drive-thru 119, counter 13, mobile 6, drive-thru 1, on 603 rows). Grade the prompt for giving the exact spellings, counts, Table name and Excel version (3 pts); reply pasted (2 pts); reflection reports correct counts, confirms no flagged values, and notes whether the formula preserved the 'Drive-thru' spelling (PROPER would give 'Drive-Thru') (5 pts).",
+      "points": 10
+    }
+  ]
+}

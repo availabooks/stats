@@ -1,0 +1,121 @@
+{
+  "title": "Relationships in Categorical Data",
+  "lesson": "categorical",
+  "text": "These questions use the Ridgeline Coffee Co. data in the chapter's workbook. For the AI task, use R for Excel and any AI assistant, and paste the results where asked.",
+  "tasks": [
+    {
+      "type": "multiple-choice",
+      "text": "In the order type by would_recommend table, Counter has 345 customers, and 407 of all 600 customers would recommend Ridgeline. What is the expected count of counter customers who would recommend, if order type and recommending were independent?",
+      "choices": [
+        "220.00",
+        "234.02",
+        "203.50",
+        "110.98"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "The observed table is in B3:C5, the row totals in D3:D5, the column totals in B6:C6 and the grand total in D6. Which formula, entered in B10 and filled across and down, gives the expected counts?",
+      "choices": [
+        "=B3*D6/600",
+        "=$D3*B$6/$D$6",
+        "=D3*B6/D6",
+        "=(B3-B10)^2/B10"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "How many degrees of freedom does the chi-square test for a 3 x 2 table (three order types by Yes/No) have?",
+      "choices": [
+        "1",
+        "2",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "For order type by would_recommend, the chi-square statistic is 6.919 with 2 df. Which Excel formula gives its p-value?",
+      "choices": [
+        "=CHISQ.DIST.RT(6.919,2)",
+        "=CHISQ.DIST(6.919,2,TRUE)",
+        "=F.DIST.RT(6.919,2,600)",
+        "=CHISQ.INV.RT(0.05,2)"
+      ],
+      "answer": 0,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "The order type test gives p = 0.031 and Cramér's V = 0.107. Which statement is correct?",
+      "choices": [
+        "Order type and recommending are strongly related.",
+        "There is no evidence of a relationship.",
+        "There is evidence of a relationship, but it is weak.",
+        "Mobile ordering causes customers to recommend Ridgeline."
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Which condition must hold for the chi-square test to be reliable?",
+      "choices": [
+        "Every observed count is at least 30.",
+        "Every expected count is at least about 5.",
+        "The row percentages add up to 100%.",
+        "The two variables are numeric."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "You run chisq.test in R on the 2 x 2 table of loyalty_member by would_recommend and get X-squared = 0.029 and p = 0.866, but Excel's CHISQ.TEST gives p = 0.797. Why?",
+      "choices": [
+        "R used the wrong table.",
+        "R applied Yates' continuity correction to the 2 x 2 table by default; ask for correct = FALSE to match Excel.",
+        "Excel's CHISQ.TEST is wrong for 2 x 2 tables.",
+        "R computed a goodness-of-fit test instead."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Survey responses by region were Metro 217, Mountain 190, Suburban 193. A goodness-of-fit test against equal thirds gives chi-square = 2.19, df 2, p = 0.335. What do you conclude?",
+      "choices": [
+        "Metro was significantly over-sampled.",
+        "There's no evidence the regions were sampled unequally.",
+        "Region and recommending are independent.",
+        "The test is invalid because the expected counts are 200."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "short-answer",
+      "text": "75.7% of mobile customers and 63.8% of counter customers would recommend Ridgeline. Mobile customers waited 2.97 minutes on average and counter customers 5.10. Customers who waited more than 5 minutes recommended Ridgeline 55.8% of the time, compared with 75.3% for shorter waits. Marcus wants to push all customers to mobile ordering to create more fans. Write a short response explaining what the chi-square test does and doesn't show, and what action the evidence supports.",
+      "answer": "The test shows order type and recommending are related (p = 0.031), weakly (V = 0.107), but it is an observational association, not proof of cause. Wait time is a likely confounding variable: mobile customers wait less, and shorter waits go with much higher recommendation rates. The evidence supports reducing waits, through mobile ordering or faster counter service, rather than assuming mobile ordering itself creates fans. Full credit: association vs. cause, wait time named as the confounder, a sensible action.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "Survey visits by day of week were Mon 85, Tue 79, Wed 90, Thu 82, Fri 91, Sat 88, Sun 85 (600 in all). Give the expected count for each day under 'equally likely every day', the Excel formula you would use for the p-value if observed counts are in B2:B8 and expected in C2:C8, and the conclusion (chi-square = 1.30, df 6, p = 0.972). Then explain why an even spread of survey responses might still be a concern, given that stores are much busier on weekends.",
+      "answer": "Expected = 600/7 = 85.71 per day. =CHISQ.TEST(B2:B8,C2:C8) returns p = 0.972, so the counts are consistent with an equal spread. But stores have far more transactions on weekends (about 408 on an average Saturday vs. 321 on a Monday), so if customers had been surveyed at random, weekends would have more responses; weekend customers are slightly under-represented relative to their share of business.",
+      "points": 4
+    },
+    {
+      "type": "ai-exchange",
+      "text": "Ridgeline wants to know whether region is related to whether customers would recommend it. In R for Excel, add the Survey and Stores Tables. In 2. Ask your AI, write a data description that explains what a row is in each table, what would_recommend means, that region must be looked up from Stores by store_id, the question, what you've learned, and what you want back (the table of counts, row percentages, the chi-square test with expected counts, and Cramér's V). Copy the prompt to your AI, run the script, and send the results to a new sheet. Paste (1) your data description, (2) the R script, and (3) the results. Then verify the p-value with CHISQ.TEST on observed and expected ranges (give your formula), check the expected-count condition, and write a two-sentence conclusion for the owners.",
+      "answer": "Description should state one row per survey response and one per store, would_recommend Yes/No, region from Stores via store_id, and ask for chisq.test plus expected counts and Cramer's V with excel_out(). Results: counts Metro 87 No / 130 Yes, Mountain 46 / 144, Suburban 60 / 133; recommend rates Metro 59.9%, Mountain 75.8%, Suburban 68.9%; chi-square about 11.86, df 2, p about 0.003; Cramer's V about 0.141; smallest expected count about 61, so the condition holds. Verification formula such as =CHISQ.TEST(B3:C5,B10:C12). Conclusion: recommending differs by region, highest in Mountain and lowest in Metro, but the relationship is weak and may reflect Metro's longer waits rather than region itself. Description 3 pts, script and results 3 pts, verification and condition 2 pts, conclusion 2 pts.",
+      "points": 10
+    }
+  ]
+}

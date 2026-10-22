@@ -1,0 +1,127 @@
+{
+  "title": "Working with AI and R for Excel",
+  "lesson": "ai-and-r",
+  "text": "These questions use the Ridgeline Coffee Co. workbook (ridgeline-coffee.xlsx) and the R for Excel app in JOLT. For the AI task, use any AI assistant and paste its reply where asked.",
+  "tasks": [
+    {
+      "type": "multiple-choice",
+      "text": "In the Ridgeline workbook, what does =COUNTIFS(Survey[store_id],\"S07\") return?",
+      "choices": [
+        "7",
+        "34",
+        "37",
+        "600"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Which formula gives the average satisfaction rating of survey customers at the Downtown store (S01)?",
+      "choices": [
+        "=AVERAGEIFS(Survey[store_id],Survey[satisfaction],\"S01\")",
+        "=AVERAGEIFS(Survey[satisfaction],Survey[store_id],\"S01\")",
+        "=COUNTIFS(Survey[satisfaction],\"S01\")",
+        "=AVERAGE(Survey[satisfaction],\"S01\")"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Why does this book keep each data set in an Excel Table rather than an ordinary range?",
+      "choices": [
+        "Tables calculate statistics automatically.",
+        "Tables are the only way to make charts in Excel.",
+        "A Table has a name, grows with its data, can be used in structured references, and becomes an R data frame of the same name in R for Excel.",
+        "Tables prevent anyone from typing mistakes into the data."
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "When you click Copy prompt, which of these does R for Excel NOT add to the prompt on its own?",
+      "choices": [
+        "Each column's name and R type",
+        "The minimum, mean and maximum of each numeric column",
+        "That satisfaction is rated from 1 (very dissatisfied) to 10 (very satisfied)",
+        "The number of missing (NA) values in each column"
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "You add the Survey Table in 1. Data. In R, what is the data frame called, and how is the text column store_id stored?",
+      "choices": [
+        "survey_data; as a factor",
+        "Survey; as character (plain text)",
+        "Table1; as numbers",
+        "Survey; as dates"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Your AI's script contains the line x <- c(6.83, 7.03, 7.22, 6.96) and then averages x. What is the main problem?",
+      "choices": [
+        "Nothing; this is a normal way to compute an average in R.",
+        "The script works on numbers typed into it, not on the Survey data, so its results don't come from your data.",
+        "The numbers should be in alphabetical order.",
+        "R can't average more than three numbers."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "A script stops with the error object 'Satisfaction' not found. What is the best next step?",
+      "choices": [
+        "Report the results from the previous successful run instead.",
+        "Ask a new AI chat for the average satisfaction without running anything.",
+        "Click Copy a prompt to fix it, paste it into the same chat, then run and re-check the corrected script.",
+        "Rename the Survey Table to Satisfaction."
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "After the round trip, your results sheet lists responses per store. Which Excel check would catch a script that dropped or double-counted rows?",
+      "choices": [
+        "=SUM of the responses column should equal 600.",
+        "=MAX of the responses column should equal 12.",
+        "=COUNTA of the store_id column should equal 600.",
+        "=AVERAGE of the responses column should equal 7.70."
+      ],
+      "answer": 0,
+      "points": 2
+    },
+    {
+      "type": "short-answer",
+      "text": "R for Excel describes every column of your data automatically. List three things that you still need to put in the 2. Ask your AI box, and explain why the app can't supply them.",
+      "answer": "Any three of: what one row represents; what key columns mean (units, scale direction such as 10 = very satisfied, coding); the business question; what methods you've learned; what you want back (the analysis, excel_out(), an explanation). The app only sees values, types and counts in the cells, not their meaning, the business context or the reader's background. 1 point per item, 1 point for the explanation.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "A classmate's script for 'average satisfaction by store' is: by_store <- aggregate(wait_minutes ~ store_id, data = Survey, FUN = mean) followed by excel_out(by_store, \"Average satisfaction by store\"). It runs without error. Using the three questions from the chapter (what data, what calculation, where the output goes), explain what is wrong and how you would have caught it in Excel.",
+      "answer": "What data: it uses wait_minutes, not satisfaction. What calculation: mean, which is right, but of the wrong column. Output: the title says satisfaction, so the card is mislabeled. In Excel, =AVERAGEIFS(Survey[satisfaction],Survey[store_id],\"S01\") gives 6.83 for S01, which would not match the card's value (S01's average wait). Full credit names the wrong column and a concrete Excel check.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "Explain two of the chapter's habits for working with AI (for example, a new chat per analysis, never reporting a number that didn't come from a run) and the problem each one prevents.",
+      "answer": "New chat per analysis: prevents the AI from losing or mixing up details in a long conversation; start each with a fresh Copy prompt. Never report a number that didn't come from a run: an AI can produce specific-looking numbers it never computed because it can't see the data. Other acceptable habits: read before running (catches wrong-question scripts), verify at least one number in Excel, keep the script with the results, stay responsible for the conclusion. 2 points per habit with its reason.",
+      "points": 4
+    },
+    {
+      "type": "ai-exchange",
+      "text": "Use R for Excel to answer this question from Marcus: 'How many survey responses came in for each order type (Counter, Mobile, Drive-thru), and what was the average spend for each?' Add the Survey Table, write a data description in the 2. Ask your AI box using the chapter's four-line shape, click Copy prompt, and paste it into a new AI chat. Run the script the AI returns and send the results to a New sheet. Then paste (1) your data description, (2) the AI's script, and (3) your results, and write 3-4 sentences: which lines of the script choose the data, the calculation and the output; the Excel formulas you used to verify one count and one average (for example =COUNTIFS(Survey[order_type],\"Mobile\") and =AVERAGEIFS(Survey[spend],Survey[order_type],\"Mobile\")); and a one-sentence answer for Marcus.",
+      "answer": "Correct results: Counter 345 responses, average spend $8.46; Drive-thru 119, $8.44; Mobile 136, $8.56 (total 600). Grade the description for what a row is, the meaning of spend (dollars spent on the visit) and order_type, the question, what the student has learned and what they want back (4 pts); script and results pasted and correct (2 pts); reflection identifies the data/calculation/output lines and shows matching COUNTIFS/AVERAGEIFS checks (3 pts); business sentence notes that average spend is about the same, roughly $8.40 to $8.60, for all three order types (1 pt).",
+      "points": 10
+    }
+  ]
+}

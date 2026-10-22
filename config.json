@@ -3,7 +3,85 @@
   "authors": [
     "Gove Allen"
   ],
+  "chapterLabel": "Chapter",
   "appSlug": "stats",
   "pagesProjectName": "book-stats",
-  "cloudflareAccountId": "0bfdb544606ce71a8c67be03fabd48ee"
+  "cloudflareAccountId": "0bfdb544606ce71a8c67be03fabd48ee",
+  "system": "dev",
+  "versions": {
+    "alpha": {
+      "chapters": [
+        {
+          "id": "intro",
+          "title": "Statistics, Data, and AI in Business",
+          "filename": "1.html"
+        },
+        {
+          "id": "ai-and-r",
+          "title": "Working with AI and R for Excel",
+          "filename": "2.html"
+        },
+        {
+          "id": "preparing-data",
+          "title": "Preparing Data in Excel",
+          "filename": "3.html"
+        },
+        {
+          "id": "describing-data",
+          "title": "Describing Data",
+          "filename": "4.html"
+        },
+        {
+          "id": "probability",
+          "title": "Probability and Distributions",
+          "filename": "5.html"
+        },
+        {
+          "id": "sampling",
+          "title": "Sampling and the Central Limit Theorem",
+          "filename": "6.html"
+        },
+        {
+          "id": "confidence-intervals",
+          "title": "Confidence Intervals",
+          "filename": "7.html"
+        },
+        {
+          "id": "hypothesis-testing",
+          "title": "Hypothesis Testing",
+          "filename": "8.html"
+        },
+        {
+          "id": "two-groups",
+          "title": "Comparing Two Groups",
+          "filename": "9.html"
+        },
+        {
+          "id": "anova",
+          "title": "Comparing Many Groups: ANOVA",
+          "filename": "10.html"
+        },
+        {
+          "id": "categorical",
+          "title": "Relationships in Categorical Data",
+          "filename": "11.html"
+        },
+        {
+          "id": "correlation",
+          "title": "Correlation and Simple Regression",
+          "filename": "12.html"
+        },
+        {
+          "id": "multiple-regression",
+          "title": "Multiple Regression",
+          "filename": "13.html"
+        },
+        {
+          "id": "capstone",
+          "title": "Communicating Results: Capstone",
+          "filename": "14.html"
+        }
+      ]
+    }
+  }
 }

@@ -1,0 +1,115 @@
+{
+  "title": "Comparing Many Groups: ANOVA",
+  "lesson": "anova",
+  "text": "These questions use the Ridgeline Coffee Co. data in the chapter's workbook. For the AI task, use R for Excel and any AI assistant, and paste the results where asked.",
+  "tasks": [
+    {
+      "type": "multiple-choice",
+      "text": "Why not compare the three regions' satisfaction with three separate t-tests at the 0.05 level?",
+      "choices": [
+        "t-tests can't compare means.",
+        "If no regions truly differ, the chance of at least one false positive across three tests is about 1 - 0.95^3, or about 14%, not 5%.",
+        "Three t-tests always give the same answer as one ANOVA.",
+        "t-tests require equal group sizes."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "What does the F statistic in a one-way ANOVA compare?",
+      "choices": [
+        "The largest group mean with the smallest group mean",
+        "The variation between the group means with the variation within the groups",
+        "The mean of each group with a target value",
+        "The standard deviation of the largest group with that of the smallest"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "For satisfaction by region, SS between = 189.26 with 2 df and SS within = 934.34 with 597 df. What is F?",
+      "choices": [
+        "0.20",
+        "3.01",
+        "60.46",
+        "94.63"
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Which Excel formula gives the p-value for F = 60.46 with 2 and 597 degrees of freedom?",
+      "choices": [
+        "=F.DIST.RT(60.46,2,597)",
+        "=F.INV.RT(0.05,2,597)",
+        "=T.DIST.2T(60.46,597)",
+        "=CHISQ.DIST.RT(60.46,2)"
+      ],
+      "answer": 0,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Eta squared for satisfaction by region is 0.168. What does that mean?",
+      "choices": [
+        "There is a 16.8% chance the regions are equal.",
+        "Region explains about 17% of the variation in satisfaction ratings; the rest is variation among customers within regions.",
+        "Mountain satisfaction is 16.8% higher than Metro satisfaction.",
+        "16.8% of customers are dissatisfied."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "The regional SDs of satisfaction are 1.28, 1.26 and 1.21, and Levene's test gives p = 0.402. What does this tell you about ANOVA's assumptions?",
+      "choices": [
+        "The equal-spread assumption is reasonable.",
+        "The groups are not independent.",
+        "The data are not normal, so ANOVA can't be used.",
+        "The regions have equal means."
+      ],
+      "answer": 0,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "An ANOVA of spend by order type gives F = 0.09 and p = 0.914. What should you do next?",
+      "choices": [
+        "Run Tukey's HSD to find which order types differ.",
+        "Conclude that order type has been proven to have no effect on spending.",
+        "Report no evidence that average spend differs by order type, and skip Tukey's HSD.",
+        "Run three t-tests to look for a difference."
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "short-answer",
+      "text": "Tukey's HSD for satisfaction by region gives: Mountain - Metro 1.35 (interval 1.06 to 1.64), Suburban - Metro 0.83 (0.53 to 1.12), Suburban - Mountain -0.52 (-0.82 to -0.22), all with adjusted p < 0.001. State which regions differ and rank them, and explain why Tukey's HSD is used instead of three ordinary t-tests.",
+      "answer": "All three pairs differ, because none of the intervals includes 0. Mountain is highest, then Suburban, then Metro. Tukey's HSD widens the comparisons so the chance of any false positive across all three pairs stays at 5%, avoiding the inflated error rate of separate t-tests.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "The Data Analysis ToolPak's Anova: Single Factor tool needs each group in its own column. The RegionSat sheet has region in a spill range starting at A2 and satisfaction in a spill range starting at B2. Give the formula you would put under the heading Metro (in N1) to list Metro's ratings, and explain why you should check that SS between plus SS within equals the total sum of squares.",
+      "answer": "=FILTER($B$2#,$A$2#=N1) (or =FILTER($B$2#,$A$2#=\"Metro\")). SS between + SS within must equal SS total (189.26 + 934.34 = 1123.60, which matches =DEVSQ of all ratings); if they don't add up, one of the formulas is wrong. Full credit for a working FILTER formula and the check.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "Metro customers are less satisfied than customers in other regions, and Metro customers also wait longer (5.8 minutes on average vs. 3.1 in Mountain stores). Explain why a one-way ANOVA of satisfaction by region can't tell Rosa whether to focus on wait times, and what kind of analysis could.",
+      "answer": "One-way ANOVA looks at one grouping variable at a time. Region and wait time are tangled together, so the region difference could be partly or mostly a waiting difference (wait is a confounding variable). A model that includes both region and wait time, such as multiple regression, can estimate the region difference while holding wait time constant. (In this data the Metro gap vs. Suburban shrinks from about 0.8 to about 0.3 points once wait is included.)",
+      "points": 4
+    },
+    {
+      "type": "ai-exchange",
+      "text": "Use R for Excel to test whether average wait time differs by order type (Counter, Mobile, Drive-thru). Add the Survey Table, write a data description in 2. Ask your AI (what a row is, what wait_minutes and order_type mean, the question, what you've learned, and that you want a one-way ANOVA with Tukey's HSD), copy the prompt to your AI, run the script, and send the results to a new sheet. Paste (1) your data description, (2) the R script, and (3) the ANOVA and Tukey results. Then check the F and p-value with the ToolPak's Anova: Single Factor tool, and write a two- or three-sentence conclusion for the owners.",
+      "answer": "Description should name one row per survey response, wait_minutes in minutes from joining the line to getting the order, order_type with its three levels, and ask for aov plus TukeyHSD with excel_out(). Results: means Counter 5.10, Drive-thru 4.26, Mobile 2.97 minutes; F about 46.6, p < 0.001; Tukey shows all three pairs differ (Mobile about 2.1 minutes less than Counter, Drive-thru about 0.8 less than Counter, Mobile about 1.3 less than Drive-thru). ToolPak should show the same F. Conclusion: mobile orders are fastest and counter orders slowest, and every difference is larger than chance; this suggests promoting mobile ordering or speeding up the counter. Description 3 pts, script and results 3 pts, ToolPak check 2 pts, conclusion 2 pts.",
+      "points": 10
+    }
+  ]
+}

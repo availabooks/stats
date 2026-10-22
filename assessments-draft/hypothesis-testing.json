@@ -1,0 +1,127 @@
+{
+  "title": "Hypothesis Testing",
+  "lesson": "hypothesis-testing",
+  "text": "These questions use the Ridgeline Coffee Co. survey (the Survey Table in the Ridgeline workbook). For the AI task, use any AI assistant and R for Excel, and paste the results where asked.",
+  "tasks": [
+    {
+      "type": "multiple-choice",
+      "text": "Rosa claims Ridgeline customers wait more than 4 minutes on average. Which pair of hypotheses tests her claim?",
+      "choices": [
+        "H0: sample mean = 4.448; Ha: sample mean > 4",
+        "H0: μ = 4; Ha: μ > 4",
+        "H0: μ > 4; Ha: μ = 4",
+        "H0: μ = 4.448; Ha: μ ≠ 4.448"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "The survey's mean wait is 4.448 minutes, with a standard error of 0.0958 minutes. What is the t statistic for testing μ = 4?",
+      "choices": [
+        "0.448",
+        "2.347",
+        "4.677",
+        "46.4"
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "The one-tailed p-value for the wait test is about 0.0000018. Which statement is correct?",
+      "choices": [
+        "There is a 0.00018% chance that the average wait is 4 minutes.",
+        "If the true average wait were 4 minutes, a sample mean at least this far above 4 would be extremely unlikely.",
+        "There is a 99.9998% chance that Rosa is right.",
+        "The average wait is far above 4 minutes, so the difference is important."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Which Excel formula gives the one-tailed p-value for Ha: μ > 4, if the t statistic is in B6 and the degrees of freedom are in B7?",
+      "choices": [
+        "=T.DIST.RT(B6,B7)",
+        "=T.DIST.2T(B6,B7)",
+        "=T.INV(0.95,B7)",
+        "=T.TEST(B6,B7,1,1)"
+      ],
+      "answer": 0,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Testing Suburban stores' average wait against 4 minutes (two-tailed) gives p = 0.076. At α = 0.05, what should you conclude?",
+      "choices": [
+        "Suburban stores' average wait is exactly 4 minutes.",
+        "Suburban stores' average wait is more than 4 minutes.",
+        "The data don't give convincing evidence that Suburban stores' average wait differs from 4 minutes.",
+        "There is a 7.6% chance that Suburban stores meet the goal."
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "In the wait-time test, which outcome is a Type I error?",
+      "choices": [
+        "Concluding the average wait is above 4 minutes when it is really 4 minutes, and adding staff unnecessarily.",
+        "Concluding there's no evidence the wait is above 4 minutes when it really is.",
+        "Using a one-tailed test when a two-tailed test was needed.",
+        "Surveying too few customers."
+      ],
+      "answer": 0,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Testing average spend against Dana's budget assumption of $8.25 (two-tailed) gives p = 0.033. The 95% CI for mean spend is $8.27 to $8.68 and the 99% CI is $8.20 to $8.75. Which statement is correct?",
+      "choices": [
+        "Reject at α = 0.05 and at α = 0.01.",
+        "Reject at α = 0.05 but not at α = 0.01.",
+        "Reject at α = 0.01 but not at α = 0.05.",
+        "Reject at neither level."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "An analyst tests each of Ridgeline's 12 stores against the 4-minute goal at α = 0.05 and reports only the stores with p < 0.05. What is the main problem?",
+      "choices": [
+        "The sample sizes are too large.",
+        "With many tests, some significant results are likely by chance alone, and reporting only those exaggerates the evidence.",
+        "Store-level tests must use α = 0.10.",
+        "A one-sample t-test can't be used on store data."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "short-answer",
+      "text": "Chain-wide, the average wait is 4.45 minutes, and the test against 4 minutes gives p < 0.001 with n = 600. Explain the difference between statistical and practical significance using this result, and say whether you think it justifies a chain-wide staffing increase.",
+      "answer": "Statistically significant: strong evidence the true mean exceeds 4 (large n makes the estimate precise). Practically, the excess is only about 27 seconds (95% CI about 16 to 38 seconds), which may not justify a chain-wide change; the region breakdown (Metro about 5.8 minutes) shows where action is warranted. Credit for defining both ideas and making a reasoned business judgment.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "Marcus asks, \"Is our average wait different from 4 minutes?\" Rosa asks, \"Is our average wait longer than 4 minutes?\" For each question, say whether you would use a one-tailed or two-tailed test, write the alternative hypothesis, and explain why you must choose before looking at the data.",
+      "answer": "Marcus: two-tailed, Ha: μ ≠ 4. Rosa: one-tailed, Ha: μ > 4. The choice must come from the business question in advance; choosing after seeing the data (for example, switching to one-tailed because it halves the p-value) inflates the chance of a false positive (p-hacking).",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "R's one-tailed t.test output for the wait test shows Lower 95% = 4.290 and Upper 95% = Inf. Explain what these two values mean and why the upper value is Inf.",
+      "answer": "A one-tailed (greater) test comes with a one-sided confidence bound: we are 95% confident the average wait is at least 4.29 minutes. There is no upper limit for a one-sided interval, so R reports infinity. Running a two-sided test gives the usual interval (about 4.26 to 4.64).",
+      "points": 4
+    },
+    {
+      "type": "ai-exchange",
+      "text": "The owners' goal is average satisfaction of at least 7.5 on the 1–10 scale. First, ask your AI assistant (without code) to help you state the null and alternative hypotheses and choose one- or two-tailed for the question \"Is average satisfaction above the 7.5 goal?\" Then, in R for Excel, add the Survey table, write a data description in 2. Ask your AI asking for a one-sample t-test of satisfaction against 7.5, run the script, and send the output to a new sheet. Verify the p-value in Excel with T.DIST.RT. Paste the hypotheses discussion, your data description, the R output block, your Excel check, and a one-sentence conclusion for the owners.",
+      "answer": "Hypotheses: H0: μ = 7.5, Ha: μ > 7.5, one-tailed because the question is directional (2 pts). Data description: row, column meaning (1–10, higher is better), question, background, excel_out (3 pts). Output: mean 7.702, t ≈ 3.61, df 599, one-tailed p < 0.001 (2 pts). Excel check: SE = STDEV.S/SQRT(600) ≈ 0.056, =T.DIST.RT(3.607,599) < 0.001 matches (1 pt). Conclusion: strong evidence average satisfaction exceeds the 7.5 goal, by about 0.2 points; possibly noting Metro averages only 7.0 (2 pts).",
+      "points": 10
+    }
+  ]
+}

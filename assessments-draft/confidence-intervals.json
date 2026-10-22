@@ -1,0 +1,127 @@
+{
+  "title": "Confidence Intervals",
+  "lesson": "confidence-intervals",
+  "text": "These questions use the Ridgeline Coffee Co. survey (the Survey Table in the Ridgeline workbook). For the AI task, use any AI assistant and R for Excel, and paste the results where asked.",
+  "tasks": [
+    {
+      "type": "multiple-choice",
+      "text": "The 95% confidence interval for the mean spend of all Ridgeline customers is $8.27 to $8.68. Which statement is the correct interpretation?",
+      "choices": [
+        "95% of Ridgeline customers spend between $8.27 and $8.68 per visit.",
+        "There is a 95% probability that the sample mean is between $8.27 and $8.68.",
+        "We are 95% confident that the average spend of all Ridgeline customers is between $8.27 and $8.68, because the method used captures the true mean in 95% of samples.",
+        "If the survey were repeated, 95% of new sample means would fall between $8.27 and $8.68."
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Which Excel formula returns the critical value for a 95% confidence interval for mean spend, based on 600 survey responses?",
+      "choices": [
+        "=T.INV.2T(0.95,600)",
+        "=T.INV.2T(0.05,599)",
+        "=NORM.S.INV(0.95)",
+        "=CONFIDENCE.T(0.05,2.584,600)"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Mean spend is $8.475 with a standard error of $0.1055. The 95% critical value is 1.964. What is the margin of error?",
+      "choices": [
+        "$0.105",
+        "$0.174",
+        "$0.207",
+        "$2.584"
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Why does a confidence interval for a mean use the t distribution instead of the standard normal distribution?",
+      "choices": [
+        "Because the data are not normally distributed.",
+        "Because the standard error uses the sample standard deviation in place of the unknown population standard deviation, which adds uncertainty.",
+        "Because the sample size is larger than 30.",
+        "Because the t distribution is narrower, which gives a more precise interval."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "The 95% interval for mean spend from all 600 responses is $8.27 to $8.68. From only the first 25 responses it is $8.26 to $10.75. What is the main reason the second interval is so much wider?",
+      "choices": [
+        "The first 25 customers spent more.",
+        "A smaller sample has a larger standard error and a larger critical value.",
+        "The confidence level is higher for small samples.",
+        "The first 25 responses contain errors."
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "407 of 600 surveyed customers would recommend Ridgeline. Which interval is the 95% confidence interval for the share of all customers who would recommend it, using p ± 1.96 × SE?",
+      "choices": [
+        "0.659 to 0.698",
+        "0.641 to 0.716",
+        "0.603 to 0.754",
+        "0.500 to 0.856"
+      ],
+      "answer": 1,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "R's prop.test gives 0.639 to 0.715 for the share who would recommend, while the Excel formula gives 0.641 to 0.716. What is the best explanation?",
+      "choices": [
+        "The AI made a mistake in the R script.",
+        "Excel rounds numbers differently from R.",
+        "prop.test uses a different method (Wilson, with a continuity correction) than the simple normal-approximation formula.",
+        "R used a 99% confidence level by default."
+      ],
+      "answer": 2,
+      "points": 2
+    },
+    {
+      "type": "multiple-choice",
+      "text": "Ridgeline wants next year's recommend share to within ±3 percentage points at 95% confidence, and doesn't want to rely on this year's proportion. About how many customers should it survey?",
+      "choices": [
+        "411",
+        "600",
+        "932",
+        "1,068"
+      ],
+      "answer": 3,
+      "points": 2
+    },
+    {
+      "type": "short-answer",
+      "text": "Mean spend 95% confidence intervals by region are Metro $7.97 to $8.69, Mountain $8.03 to $8.76 and Suburban $8.36 to $9.08. Marcus says, \"Suburban customers clearly spend more.\" Write 2–3 sentences responding to him.",
+      "answer": "Suburban had the highest sample mean ($8.72), but all three intervals overlap substantially, so the survey doesn't show a clear difference in average spend by region; the true averages could be equal. Overlap is only a rough guide; a formal comparison of several means (ANOVA) is the right test. Full credit requires noting the overlap/uncertainty and not concluding a difference.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "Dana wants to know average spend to within ±$0.25 at 95% confidence. Using the survey's standard deviation of $2.584, write the Excel formula for the required sample size, give the answer, and explain why you round up rather than to the nearest whole number.",
+      "answer": "=ROUNDUP((NORM.S.INV(0.975)*2.584/0.25)^2,0) (or with STDEV.S(Survey[spend])), which gives 411. Rounding up ensures the margin of error is no larger than $0.25; rounding down would give a slightly larger margin than the target. 2 pts formula, 1 pt answer, 1 pt explanation.",
+      "points": 4
+    },
+    {
+      "type": "short-answer",
+      "text": "List the conditions for using the formula p ± z* × √(p(1 − p)/n) for a confidence interval for a proportion, and show that Ridgeline's recommend data (407 Yes of 600) meet them.",
+      "answer": "Random (representative) sample; independent observations; at least about 10 successes and 10 failures. Ridgeline has 407 Yes and 193 No, both far above 10, and responses come from different customers across a year. Award points for each condition and for checking the counts.",
+      "points": 4
+    },
+    {
+      "type": "ai-exchange",
+      "text": "In R for Excel, add the Survey table and write a data description in the 2. Ask your AI box asking for a 95% confidence interval for the mean of satisfaction (a 1 to 10 rating where 10 is very satisfied). Include what one row is, what the column means, the business question, what you've learned so far, and that you want the result sent to Excel with excel_out(). Copy the prompt to your AI, run the script it returns, and send the output to a new sheet. Then check the interval in Excel with AVERAGE, STDEV.S, COUNT and CONFIDENCE.T. Paste your data description, the AI's script, the R output (mean and the Lower 95% and Upper 95% values), your Excel check, and a one-sentence conclusion for the owners.",
+      "answer": "Data description: row = one survey response; satisfaction 1–10, higher is better; question about all customers' average satisfaction; course background; excel_out requested (4 pts). Script uses t.test(Survey$satisfaction) or equivalent (2 pts). Output: mean 7.70, 95% CI about 7.59 to 7.81; Excel check with =CONFIDENCE.T(0.05,STDEV.S(Survey[satisfaction]),600) ≈ 0.11 matches (2 pts). Conclusion: 'We are 95% confident that average satisfaction among all customers is between about 7.6 and 7.8 out of 10' with correct interpretation (2 pts).",
+      "points": 10
+    }
+  ]
+}
